@@ -1,6 +1,6 @@
 {
   "name": "obsidian-open-pdf-external",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Obsidian plugin that always opens PDF files with the system default application.",
   "main": "main.js",
   "scripts": {
