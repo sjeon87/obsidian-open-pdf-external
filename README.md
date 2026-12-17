@@ -1,5 +1,7 @@
 # Open PDF in Default App (Obsidian Plugin)
 
+<a href="https://www.buymeacoffee.com/lungo" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="41" width="174"></a>
+
 PDF 파일을 옵시디언에서 열면 내장 PDF 뷰어 대신 **운영체제에 지정된 기본 PDF 프로그램**(예: macOS 미리보기, PDF Expert, Adobe Acrobat 등)으로 즉시 열어주는 데스크톱 전용 옵시디언 플러그인입니다.
 
 ## 주요 기능
