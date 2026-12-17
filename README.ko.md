@@ -22,12 +22,12 @@ PDF 파일을 옵시디언에서 열면 내장 PDF 뷰어 대신 **운영체제�
 
 1. 옵시디언에서 [BRAT](https://github.com/TfTHacker/obsidian42-brat) 플러그인을 설치하고 활성화합니다.
 2. BRAT 설정 → **Add Beta plugin**을 클릭합니다.
-3. `sourjest/obsidian-open-pdf-external`을 입력하고 **Add Plugin**을 누릅니다.
+3. `sjeon87/obsidian-open-pdf-external`을 입력하고 **Add Plugin**을 누릅니다.
 4. **설정 → 커뮤니티 플러그인**에서 **Open PDF in Default App**을 활성화합니다.
 
 ### 수동 설치
 
-1. [최신 릴리즈](https://github.com/sourjest/obsidian-open-pdf-external/releases/latest)에서 `main.js`와 `manifest.json`을 다운로드합니다.
+1. [최신 릴리즈](https://github.com/sjeon87/obsidian-open-pdf-external/releases/latest)에서 `main.js`와 `manifest.json`을 다운로드합니다.
 2. `<YOUR_VAULT>/.obsidian/plugins/open-pdf-external/` 폴더에 두 파일을 복사합니다.
 3. 옵시디언을 재시작하거나 플러그인을 새로고침한 뒤 **Open PDF in Default App**을 활성화합니다.
 

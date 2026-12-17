@@ -22,12 +22,12 @@ A desktop-only Obsidian plugin that always opens PDF files in your operating sys
 
 1. Install and enable the [BRAT](https://github.com/TfTHacker/obsidian42-brat) plugin in Obsidian.
 2. Open BRAT settings → **Add Beta plugin**.
-3. Enter `sourjest/obsidian-open-pdf-external` and click **Add Plugin**.
+3. Enter `sjeon87/obsidian-open-pdf-external` and click **Add Plugin**.
 4. Enable **Open PDF in Default App** in **Settings → Community plugins**.
 
 ### Manual Installation
 
-1. Download `main.js` and `manifest.json` from the [latest release](https://github.com/sourjest/obsidian-open-pdf-external/releases/latest).
+1. Download `main.js` and `manifest.json` from the [latest release](https://github.com/sjeon87/obsidian-open-pdf-external/releases/latest).
 2. Copy both files into `<YOUR_VAULT>/.obsidian/plugins/open-pdf-external/`.
 3. Reload Obsidian and enable **Open PDF in Default App** in **Settings → Community plugins**.
 
