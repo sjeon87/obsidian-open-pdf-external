@@ -6,6 +6,8 @@
 
 A desktop-only Obsidian plugin that always opens PDF files in your operating system's default PDF application (such as macOS Preview, PDF Expert, or Adobe Acrobat) instead of Obsidian's built-in PDF viewer.
 
+👉 **[Install from Obsidian Community Plugins](https://community.obsidian.md/plugins/open-pdf-external)**
+
 ## Features
 
 - **Intercepts all open paths**: Opens PDFs directly in your OS default app whether triggered from File Explorer, Quick Switcher, wikilinks/markdown links (`[[doc.pdf]]`, `[[doc.pdf#page=3]]`, `[paper](doc.pdf)`), Search, Bookmarks, Backlinks, or `obsidian://` URIs.
@@ -17,6 +19,12 @@ A desktop-only Obsidian plugin that always opens PDF files in your operating sys
   - Run `Toggle opening PDFs in default app` from the Command Palette to turn interception on or off at any time.
 
 ## Installation
+
+### From Obsidian Community Plugins (Recommended)
+
+1. Open **Settings → Community plugins** in Obsidian and click **Browse**.
+2. Search for **Open PDF in Default App** (or open [the plugin directory page](https://community.obsidian.md/plugins/open-pdf-external)).
+3. Click **Install**, then **Enable**.
 
 ### Via BRAT
 
