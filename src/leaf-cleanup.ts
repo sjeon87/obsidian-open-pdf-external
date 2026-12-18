@@ -64,7 +64,7 @@ export function scheduleEmptyLeafCleanup(
   workspace: WorkspaceLike,
   previousActiveLeaf: WorkspaceLeafLike | null,
   schedule: (fn: () => void) => void = (fn) => {
-    setTimeout(fn, 0);
+    window.setTimeout(fn, 0);
   },
 ): void {
   schedule(() => {

@@ -17,12 +17,7 @@ import {
   OpenPdfExternalSettingTab,
   type OpenPdfExternalSettings,
 } from "./settings.ts";
-import type {
-  AppWithInternalOpen,
-  FileSystemAdapterLike,
-  ObsidianWorkspace,
-  ObsidianWorkspaceLeaf,
-} from "./types.ts";
+import type { AppWithInternalOpen } from "./types.ts";
 
 export default class OpenPdfExternalPlugin extends Plugin {
   settings: OpenPdfExternalSettings = { ...DEFAULT_SETTINGS };
@@ -39,8 +34,7 @@ export default class OpenPdfExternalPlugin extends Plugin {
         typeof internalApp.openWithDefaultApp === "function"
           ? (path, direct) => internalApp.openWithDefaultApp!(path, direct)
           : undefined,
-      getFullPath: (path) =>
-        getFullPathFromAdapter(this.app.vault.adapter as FileSystemAdapterLike, path),
+      getFullPath: (path) => getFullPathFromAdapter(this.app.vault.adapter, path),
       notify: (message) => {
         new Notice(message);
       },
@@ -52,7 +46,7 @@ export default class OpenPdfExternalPlugin extends Plugin {
 
     this.controller = new PdfInterceptController({
       getSettings: () => this.settings,
-      getWorkspace: () => this.app.workspace as unknown as ObsidianWorkspace,
+      getWorkspace: () => this.app.workspace,
       parseLinktext,
       resolveLinkDest: (path, sourcePath) =>
         this.app.metadataCache.getFirstLinkpathDest(path, sourcePath),
@@ -79,7 +73,8 @@ export default class OpenPdfExternalPlugin extends Plugin {
   }
 
   private registerInterceptors(): void {
-    const plugin = this;
+    const { workspace } = this.app;
+    const { controller } = this;
 
     // 1. Intercept link clicks before Obsidian even allocates a new tab/window.
     this.register(
@@ -92,10 +87,10 @@ export default class OpenPdfExternalPlugin extends Plugin {
             newLeaf?: PaneType | boolean,
             openViewState?: OpenViewState,
           ): Promise<void> {
-            if (this !== plugin.app.workspace) {
+            if (this !== workspace) {
               return next.call(this, linktext, sourcePath, newLeaf, openViewState);
             }
-            return plugin.controller.handleOpenLinkText(linktext, sourcePath, () =>
+            return controller.handleOpenLinkText(linktext, sourcePath, () =>
               next.call(this, linktext, sourcePath, newLeaf, openViewState),
             );
           };
@@ -113,8 +108,8 @@ export default class OpenPdfExternalPlugin extends Plugin {
             file: TFile,
             openState?: OpenViewState,
           ): Promise<void> {
-            return plugin.controller.handleOpenFile(
-              this as unknown as ObsidianWorkspaceLeaf,
+            return controller.handleOpenFile(
+              this,
               file,
               () => next.call(this, file, openState),
             );
@@ -126,8 +121,8 @@ export default class OpenPdfExternalPlugin extends Plugin {
             viewState: ViewState,
             eState?: unknown,
           ): Promise<void> {
-            return plugin.controller.handleSetViewState(
-              this as unknown as ObsidianWorkspaceLeaf,
+            return controller.handleSetViewState(
+              this,
               viewState,
               () => next.call(this, viewState, eState),
             );
@@ -139,7 +134,7 @@ export default class OpenPdfExternalPlugin extends Plugin {
 
   private registerCommands(): void {
     this.addCommand({
-      id: "toggle-open-pdf-external",
+      id: "toggle-default-app",
       name: "Toggle opening PDFs in default app",
       callback: async () => {
         this.settings.enabled = !this.settings.enabled;

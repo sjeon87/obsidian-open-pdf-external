@@ -1,4 +1,4 @@
-import type { App, DataAdapter, ViewState, Workspace, WorkspaceItem, WorkspaceLeaf } from "obsidian";
+import type { App, DataAdapter, ViewState, WorkspaceItem } from "obsidian";
 
 export interface TFileLike {
   path: string;
@@ -44,6 +44,3 @@ export interface WorkspaceLike {
 export interface ElectronShellLike {
   openPath(fullPath: string): Promise<string>;
 }
-
-export type ObsidianWorkspace = Workspace & WorkspaceLike;
-export type ObsidianWorkspaceLeaf = WorkspaceLeaf & WorkspaceLeafLike;

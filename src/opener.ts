@@ -27,25 +27,33 @@ export function isPdfFile(file: unknown): file is TFileLike {
   );
 }
 
+interface WindowWithRequire extends Window {
+  require?: (id: string) => unknown;
+}
+
+function isElectronShell(value: unknown): value is ElectronShellLike {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "openPath" in value &&
+    typeof value.openPath === "function"
+  );
+}
+
 export function getElectronShellFromRuntime(): ElectronShellLike | null {
+  if (typeof window === "undefined") {
+    return null;
+  }
   try {
-    const globalWithRequire = globalThis as unknown as {
-      require?: (id: string) => { shell?: ElectronShellLike };
-    };
-    const req =
-      typeof globalWithRequire.require === "function"
-        ? globalWithRequire.require
-        : typeof require === "function"
-          ? require
-          : null;
-    if (!req) {
+    const runtimeWindow: WindowWithRequire = window;
+    if (typeof runtimeWindow.require !== "function") {
       return null;
     }
-    const electron = req("electron") as { shell?: ElectronShellLike } | undefined;
-    if (electron?.shell && typeof electron.shell.openPath === "function") {
-      return electron.shell;
+    const electron: unknown = runtimeWindow.require("electron");
+    if (typeof electron !== "object" || electron === null || !("shell" in electron)) {
+      return null;
     }
-    return null;
+    return isElectronShell(electron.shell) ? electron.shell : null;
   } catch {
     return null;
   }
