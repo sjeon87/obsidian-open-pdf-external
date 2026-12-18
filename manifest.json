@@ -1,9 +1,9 @@
 {
   "id": "open-pdf-external",
   "name": "Open PDF in Default App",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minAppVersion": "1.5.0",
-  "description": "Always open PDF files in your operating system's default application instead of Obsidian's built-in PDF viewer.",
+  "description": "Always open PDF files in your operating system's default application instead of the built-in PDF viewer.",
   "author": "Seth Jeon",
   "isDesktopOnly": true
 }
